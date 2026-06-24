@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rác Thải Thời Trang - Lời Cảnh Tỉnh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --color-toxic: #a3e635; /* Lime green */
+            --color-alert: #ef4444; /* Red */
+            --color-earth: #84cc16; /* Eco green */
+            --bg-dark: #111827; /* Gray 900 */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e5e7eb;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
+        /* Marquee Animation for "Fast Fashion" vibe */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background: #ef4444;
+            color: white;
+            font-weight: bold;
+            padding: 10px 0;
+            transform: rotate(-2deg);
+            margin: 20px -20px;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Glitch Effect for Title */
+        .glitch {
+            position: relative;
+            color: white;
+            text-transform: uppercase;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 34px, 0); }
+            20% { clip: rect(54px, 9999px, 11px, 0); }
+            40% { clip: rect(89px, 9999px, 98px, 0); }
+            60% { clip: rect(21px, 9999px, 55px, 0); }
+            80% { clip: rect(76px, 9999px, 112px, 0); }
+            100% { clip: rect(4px, 9999px, 83px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(3px, 9999px, 55px, 0); }
+            40% { clip: rect(89px, 9999px, 12px, 0); }
+            60% { clip: rect(44px, 9999px, 78px, 0); }
+            80% { clip: rect(15px, 9999px, 33px, 0); }
+            100% { clip: rect(98px, 9999px, 4px, 0); }
+        }
+
+        /* Falling Clothes Animation */
+        .falling-item {
+            position: fixed;
+            top: -50px;
+            z-index: 0;
+            opacity: 0.2;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Fast Fashion Receipt Card */
+        .receipt-card {
+            background: #fdfbf7;
+            color: #333;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            border-top: 10px dashed #ccc;
+            position: relative;
+        }
+        .receipt-card::before {
+            content: "";
+            position: absolute;
+            bottom: -10px; left: 0; right: 0;
+            height: 10px;
+            background-size: 20px 20px;
+            background-image: radial-gradient(circle at 10px 10px, transparent 12px, #fdfbf7 13px);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Eco theme transition */
+        .eco-section {
+            background: linear-gradient(to bottom, #111827, #064e3b);
+        }
+
+        /* Quiz Custom Radio */
+        .quiz-option {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quiz-radio { display: none; }
+        .quiz-radio:checked + div {
+            background-color: #10b981; /* Emerald 500 */
+            color: white;
+            border-color: #047857;
+            transform: scale(1.02);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-lime-400 selection:text-black">
+
+    <!-- Background Falling Clothes (Generated by JS later, here are static placeholders) -->
+    <div id="falling-container"></div>
+
+    <!-- 1. TRANG CHỦ (HERO SECTION) -->
+    <header class="min-h-screen flex flex-col justify-center items-center relative px-6 z-10 pt-20">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        
+        <div class="text-center max-w-4xl mx-auto z-10">
+            <span class="text-lime-400 font-bold tracking-widest uppercase text-sm md:text-base mb-4 block">Vấn đề môi trường toàn cầu</span>
+            <h1 class="text-5xl md:text-8xl font-black mb-6 text-white leading-tight glitch" data-text="RÁC THẢI THỜI TRANG">
+                RÁC THẢI THỜI TRANG
+            </h1>
+            
+            <!-- Custom abstract SVG representing a mountain of clothes -->
+            <div class="flex justify-center mb-8 relative">
+                <svg width="250" height="150" viewBox="0 0 250 150" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-2xl">
+                    <path d="M50 150 L100 80 L130 110 L180 50 L230 150 Z" fill="#374151" />
+                    <path d="M20 150 L80 60 L120 90 L160 30 L210 150 Z" fill="#4B5563" opacity="0.8"/>
+                    <path d="M80 150 L140 40 L170 80 L200 60 L240 150 Z" fill="#1F2937" opacity="0.9"/>
+                    <!-- Clothes details -->
+                    <circle cx="140" cy="100" r="15" fill="#ef4444" opacity="0.6"/>
+                    <rect x="90" y="110" width="30" height="20" fill="#3b82f6" opacity="0.5" transform="rotate(15 90 110)"/>
+                    <polygon points="170,120 190,140 160,140" fill="#a3e635" opacity="0.5"/>
+                </svg>
+            </div>
+
+            <p class="text-xl md:text-3xl text-gray-300 font-light max-w-3xl mx-auto border-l-4 border-lime-400 pl-6 text-left serif-font italic">
+                "Mỗi bộ quần áo bị vứt bỏ đều để lại một vết sẹo lớn cho môi trường."
+            </p>
+
+            <a href="#thuc-trang" class="mt-12 inline-block bg-lime-500 text-black font-bold py-4 px-10 rounded-full hover:bg-lime-400 hover:scale-105 transition-all shadow-[0_0_20px_rgba(163,230,53,0.4)]">
+                Khám phá sự thật <i class="fas fa-arrow-down ml-2 animate-bounce"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Fast Fashion Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-content text-xl md:text-2xl">
+            SALE 70% OFF &nbsp; • &nbsp; NEW ARRIVAL &nbsp; • &nbsp; MUA NGAY &nbsp; • &nbsp; XU HƯỚNG MỚI NHẤT &nbsp; • &nbsp; HÀNG HIỆU GIÁ RẺ &nbsp; • &nbsp; MUA MUA MUA &nbsp; • &nbsp; SALE 70% OFF &nbsp; • &nbsp; NEW ARRIVAL &nbsp; • &nbsp; MUA NGAY &nbsp; • &nbsp; XU HƯỚNG MỚI NHẤT &nbsp; • &nbsp; HÀNG HIỆU GIÁ RẺ &nbsp; • &nbsp; MUA MUA MUA
+        </div>
+    </div>
+
+    <!-- 2. THỰC TRẠNG & NGUYÊN NHÂN -->
+    <section id="thuc-trang" class="py-24 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Sự Thật Phía Sau Tủ Quần Áo</h2>
+                <div class="w-24 h-1 bg-lime-500 mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Thực trạng -->
+                <div class="lg:w-1/2 space-y-6 reveal">
+                    <h3 class="text-3xl font-bold text-red-400 mb-6 flex items-center">
+                        <i class="fas fa-chart-line mr-3"></i> Thực Trạng
+                    </h3>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-l-red-500 hover:transform hover:-translate-y-2 transition-transform">
+                        <i class="fas fa-arrow-trend-up text-2xl text-gray-400 mb-2"></i>
+                        <h4 class="text-xl font-bold text-white mb-2">Gia tăng chóng mặt</h4>
+                        <p class="text-gray-300">Lượng quần áo bị thải ra mỗi năm ngày càng tăng lên một cách mất kiểm soát.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-l-red-500 hover:transform hover:-translate-y-2 transition-transform">
+                        <i class="fas fa-bolt text-2xl text-yellow-400 mb-2"></i>
+                        <h4 class="text-xl font-bold text-white mb-2">Tuổi thọ siêu ngắn</h4>
+                        <p class="text-gray-300">Nhiều người mua quần áo theo xu hướng rồi nhanh chóng bỏ đi chỉ sau vài lần mặc.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-l-red-500 hover:transform hover:-translate-y-2 transition-transform">
+                        <i class="fas fa-dumpster text-2xl text-orange-400 mb-2"></i>
+                        <h4 class="text-xl font-bold text-white mb-2">Núi rác khổng lồ</h4>
+                        <p class="text-gray-300">Các bãi rác đang quá tải với lượng lớn quần áo cũ, phần lớn chứa sợi tổng hợp rất khó phân hủy.</p>
+                    </div>
+                </div>
+
+                <!-- Nguyên nhân (Receipt Style) -->
+                <div class="lg:w-1/2 reveal delay-200">
+                    <h3 class="text-3xl font-bold text-yellow-400 mb-6 flex items-center">
+                        <i class="fas fa-tags mr-3"></i> Nguyên Nhân
+                    </h3>
+                    <div class="receipt-card p-8 pb-12 w-full max-w-md mx-auto transform rotate-2">
+                        <div class="text-center border-b-2 border-dashed border-gray-400 pb-4 mb-4">
+                            <h4 class="text-2xl font-black uppercase tracking-widest">FAST FASHION</h4>
+                            <p class="text-sm">HÓA ĐƠN HỦY HOẠI</p>
+                        </div>
+                        
+                        <ul class="space-y-4 font-bold text-lg">
+                            <li class="flex justify-between items-start">
+                                <span>1. Mua theo trào lưu</span>
+                                <span class="text-red-500">+++</span>
+                            </li>
+                            <li class="flex justify-between items-start">
+                                <span>2. Săn sale mù quáng</span>
+                                <span class="text-red-500">+++</span>
+                            </li>
+                            <li class="flex justify-between items-start">
+                                <span>3. Đồ rẻ nhanh hỏng</span>
+                                <span class="text-red-500">+++</span>
+                            </li>
+                            <li class="flex justify-between items-start">
+                                <span>4. Bỏ qua tái chế</span>
+                                <span class="text-red-500">+++</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-8 border-t-2 border-dashed border-gray-400 pt-4 text-center">
+                            <p class="text-2xl font-black">TỔNG THIỆT HẠI: <br><span class="text-red-600">MÔI TRƯỜNG</span></p>
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=StopFastFashion" alt="QR Code" class="mx-auto mt-4 mix-blend-multiply opacity-50 w-20 h-20">
+                            <p class="mt-2 text-xs">Cảm ơn bạn đã hủy hoại Trái Đất</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TÁC HẠI -->
+    <section class="py-24 px-6 relative z-10 bg-[#0f1219] border-t border-b border-red-900/50">
+        <!-- Toxic blob background -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-red-900 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-lime-900 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-red-500">Hậu Quả Để Lại</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Cái giá thực sự của những món đồ giá rẻ không nằm ở nhãn mác, mà nằm ở hệ lụy mà hành tinh và con người phải gánh chịu.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Tác hại môi trường -->
+                <div class="glass p-8 rounded-2xl border-t-4 border-lime-500 relative overflow-hidden reveal">
+                    <i class="fas fa-leaf absolute -right-4 -top-4 text-8xl text-lime-500/10 transform rotate-45"></i>
+                    <h3 class="text-2xl font-bold text-lime-400 mb-6 border-b border-gray-700 pb-4">Đối Với Môi Trường</h3>
+                    <ul class="space-y-5 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-lime-500 mr-3 mt-1"><i class="fas fa-skull-crossbones"></i></span>
+                            <span><strong>Rác thải khó phân hủy:</strong> Sợi polyester mất hàng trăm năm để phân hủy, lấp đầy các bãi rác.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-lime-500 mr-3 mt-1"><i class="fas fa-water"></i></span>
+                            <span><strong>Ô nhiễm đất và nước:</strong> Thuốc nhuộm và hóa chất từ xưởng dệt xả thẳng ra sông ngòi.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-lime-500 mr-3 mt-1"><i class="fas fa-tint"></i></span>
+                            <span><strong>Cạn kiệt tài nguyên:</strong> Cần đến 2.700 lít nước chỉ để sản xuất MỘT chiếc áo thun cotton.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tác hại xã hội -->
+                <div class="glass p-8 rounded-2xl border-t-4 border-orange-500 relative overflow-hidden reveal delay-100">
+                    <i class="fas fa-users absolute -right-4 -top-4 text-8xl text-orange-500/10 transform rotate-12"></i>
+                    <h3 class="text-2xl font-bold text-orange-400 mb-6 border-b border-gray-700 pb-4">Đối Với Xã Hội</h3>
+                    <ul class="space-y-5 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-orange-500 mr-3 mt-1"><i class="fas fa-wallet"></i></span>
+                            <span><strong>Lãng phí tiền bạc:</strong> Mua sắm vô tội vạ khiến ví tiền của bạn cạn kiệt cho những thứ không cần thiết.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-orange-500 mr-3 mt-1"><i class="fas fa-truck-monster"></i></span>
+                            <span><strong>Áp lực xử lý:</strong> Các quốc gia đang phát triển biến thành "bãi rác thời trang" của thế giới.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-orange-500 mr-3 mt-1"><i class="fas fa-viruses"></i></span>
+                            <span><strong>Sức khỏe cộng đồng:</strong> Vi nhựa từ quần áo đi vào chuỗi thức ăn, ảnh hưởng trực tiếp đến sức khỏe con người.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GIẢI PHÁP (Eco Theme) -->
+    <section class="py-24 px-6 relative z-10 eco-section">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Chữa Lành Cho Trái Đất</h2>
+                <div class="w-24 h-1 bg-emerald-400 mx-auto"></div>
+                <p class="text-emerald-100 text-lg mt-4">Mọi sự thay đổi lớn đều bắt đầu từ những hành động nhỏ gọn.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Cá nhân -->
+                <div class="reveal">
+                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 shadow-xl h-full transition hover:bg-white/15">
+                        <div class="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center text-2xl mb-6 shadow-lg">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-6 serif-font">Hành Động Cá Nhân</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center bg-black/20 p-4 rounded-xl">
+                                <i class="fas fa-clipboard-list text-emerald-400 text-xl w-8"></i>
+                                <span class="text-gray-100">Mua sắm có kế hoạch, chỉ mua khi thực sự cần.</span>
+                            </div>
+                            <div class="flex items-center bg-black/20 p-4 rounded-xl">
+                                <i class="fas fa-gem text-emerald-400 text-xl w-8"></i>
+                                <span class="text-gray-100">Ưu tiên quần áo chất lượng tốt, dùng được lâu.</span>
+                            </div>
+                            <div class="flex items-center bg-black/20 p-4 rounded-xl">
+                                <i class="fas fa-cut text-emerald-400 text-xl w-8"></i>
+                                <span class="text-gray-100">Sáng tạo tái sử dụng, sửa chữa quần áo cũ.</span>
+                            </div>
+                            <div class="flex items-center bg-black/20 p-4 rounded-xl">
+                                <i class="fas fa-box-open text-emerald-400 text-xl w-8"></i>
+                                <span class="text-gray-100">Quyên góp quần áo không dùng cho người cần.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cộng đồng -->
+                <div class="reveal delay-200">
+                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 shadow-xl h-full transition hover:bg-white/15">
+                        <div class="w-16 h-16 bg-blue-500 text-white rounded-full flex items-center justify-center text-2xl mb-6 shadow-lg">
+                            <i class="fas fa-globe-asia"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-6 serif-font">Hành Động Cộng Đồng</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center bg-black/20 p-4 rounded-xl">
+                                <i class="fas fa-sync-alt text-blue-400 text-xl w-8"></i>
+                                <span class="text-gray-100">Tổ chức các chương trình trao đổi quần áo (Swap Party).</span>
+                            </div>
+                            <div class="flex items-center bg-black/20 p-4 rounded-xl">
+                                <i class="fas fa-recycle text-blue-400 text-xl w-8"></i>
+                                <span class="text-gray-100">Khuyến khích và ủng hộ các xưởng tái chế vải vụn.</span>
+                            </div>
+                            <div class="flex items-center bg-black/20 p-4 rounded-xl">
+                                <i class="fas fa-bullhorn text-blue-400 text-xl w-8"></i>
+                                <span class="text-gray-100">Tuyên truyền nâng cao nhận thức về thời trang bền vững.</span>
+                            </div>
+                            <div class="flex items-center bg-black/20 p-4 rounded-xl">
+                                <i class="fas fa-store-alt text-blue-400 text-xl w-8"></i>
+                                <span class="text-gray-100">Ủng hộ các thương hiệu thời trang local thân thiện môi trường.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TRẮC NGHIỆM NGẮN -->
+    <section class="py-24 px-6 bg-gray-900 relative z-10">
+        <div class="max-w-3xl mx-auto">
+            <div class="glass p-8 md:p-12 rounded-3xl border border-gray-700 reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Bạn Là Ai Trong Thế Giới Thời Trang?</h2>
+                    <p class="text-gray-400">Hoàn thành bài trắc nghiệm ngắn để đánh giá thói quen tiêu dùng của bạn.</p>
+                </div>
+
+                <form id="eco-quiz">
+                    <!-- Q1 -->
+                    <div class="mb-8">
+                        <p class="text-xl font-semibold text-white mb-4">1. Bạn có thường mua quần áo chỉ vì chúng đang được giảm giá mạnh không?</p>
+                        <div class="space-y-3">
+                            <label class="block quiz-option">
+                                <input type="radio" name="q1" value="0" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">A. Thường xuyên, thấy rẻ là mua để dành.</div>
+                            </label>
+                            <label class="block quiz-option">
+                                <input type="radio" name="q1" value="1" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">B. Thỉnh thoảng, nếu món đó tôi cũng hơi thích.</div>
+                            </label>
+                            <label class="block quiz-option">
+                                <input type="radio" name="q1" value="2" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">C. Rất hiếm/Không bao giờ, tôi chỉ mua khi thực sự cần.</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="mb-8">
+                        <p class="text-xl font-semibold text-white mb-4">2. Bạn có thói quen vứt bỏ quần áo dù chúng vẫn còn có thể sử dụng được không?</p>
+                        <div class="space-y-3">
+                            <label class="block quiz-option">
+                                <input type="radio" name="q2" value="0" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">A. Có, chán là bỏ vì mua mới rất rẻ.</div>
+                            </label>
+                            <label class="block quiz-option">
+                                <input type="radio" name="q2" value="1" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">B. Chỉ khi nó bị phai màu hoặc lỗi mốt quá.</div>
+                            </label>
+                            <label class="block quiz-option">
+                                <input type="radio" name="q2" value="2" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">C. Không, tôi luôn tìm cách sửa lại hoặc tận dụng làm giẻ lau.</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="mb-8">
+                        <p class="text-xl font-semibold text-white mb-4">3. Bạn đã từng quyên góp hoặc đem tặng quần áo cũ chưa?</p>
+                        <div class="space-y-3">
+                            <label class="block quiz-option">
+                                <input type="radio" name="q3" value="0" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">A. Chưa từng, vứt đi cho nhanh.</div>
+                            </label>
+                            <label class="block quiz-option">
+                                <input type="radio" name="q3" value="1" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">B. Có ý định nhưng chưa có thời gian làm.</div>
+                            </label>
+                            <label class="block quiz-option">
+                                <input type="radio" name="q3" value="2" class="quiz-radio">
+                                <div class="p-4 rounded-lg bg-gray-800 border border-gray-600 text-gray-300">C. Rồi, đó là thói quen dọn tủ quần áo của tôi.</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="submitQuiz()" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-lime-500 hover:from-emerald-400 hover:to-lime-400 text-gray-900 font-bold text-xl rounded-xl shadow-lg transition-transform hover:scale-105">
+                        Xem Kết Quả
+                    </button>
+                </form>
+
+                <!-- Result Box -->
+                <div id="quiz-result" class="hidden mt-8 p-6 rounded-2xl text-center border-2 transition-all">
+                    <h3 id="result-title" class="text-2xl font-bold mb-3"></h3>
+                    <p id="result-desc" class="text-gray-200 text-lg"></p>
+                    <button onclick="document.getElementById('eco-quiz').reset(); document.getElementById('quiz-result').classList.add('hidden');" class="mt-4 text-sm underline text-gray-400 hover:text-white">Làm lại</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. KẾT LUẬN -->
+    <section class="py-24 px-6 bg-gradient-to-b from-gray-900 to-[#022c22] relative overflow-hidden z-10 flex flex-col items-center text-center">
+        <!-- Cute SVG: T-shirt turning into a sprouting plant -->
+        <div class="mb-10 reveal">
+            <svg width="200" height="250" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+                <!-- T-shirt hanger/base -->
+                <path d="M70 120 L130 120 L140 180 Q100 190 60 180 Z" fill="#4B5563" />
+                <path d="M50 80 L80 120 L120 120 L150 80 L160 110 L130 150 L70 150 L40 110 Z" fill="#6B7280" />
+                <path d="M85 80 Q100 100 115 80" fill="none" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+                
+                <!-- Plant sprouting out of the collar -->
+                <g class="transform origin-bottom animate-pulse">
+                    <!-- Stem -->
+                    <path d="M100 90 Q90 50 100 20" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Leaves -->
+                    <path d="M100 60 Q130 50 140 20 Q110 30 100 60" fill="#34d399" />
+                    <path d="M100 40 Q70 30 60 0 Q90 10 100 40" fill="#059669" />
+                    <!-- Sparkles -->
+                    <circle cx="145" cy="15" r="3" fill="#fbbf24" class="animate-ping"/>
+                    <circle cx="55" cy="5" r="2" fill="#fbbf24" class="animate-ping" style="animation-delay: 0.5s"/>
+                </g>
+                
+                <!-- Text on shirt -->
+                <text x="100" y="145" font-family="monospace" font-size="12" fill="#9ca3af" text-anchor="middle" font-weight="bold">RECYCLE</text>
+            </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-emerald-300">Rác thải thời trang là vấn đề môi trường đáng quan tâm.</h2>
+            <p class="text-xl text-gray-300 mb-10 leading-relaxed">
+                Quần áo làm đẹp cho con người, nhưng đừng để chúng làm xấu đi hành tinh của chúng ta. Mỗi cá nhân đều có thể góp phần làm giảm rác thải chỉ bằng cách thay đổi thói quen tiêu dùng.
+            </p>
+            
+            <div class="inline-block p-1 bg-gradient-to-r from-emerald-500 via-lime-400 to-green-500 rounded-2xl shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+                <div class="bg-[#022c22] px-8 py-6 rounded-xl">
+                    <p class="text-2xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-lime-300 tracking-wide uppercase">
+                        "Mua ít hơn <span class="text-white mx-2">•</span> Dùng lâu hơn <span class="text-white mx-2">•</span> Sống xanh hơn." 🌱
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // 2. Generate Falling Clothes (Background Animation)
+        function createFallingClothes() {
+            const container = document.getElementById('falling-container');
+            const icons = ['fa-tshirt', 'fa-socks', 'fa-mitten', 'fa-hat-cowboy'];
+            const colors = ['text-red-500', 'text-yellow-500', 'text-blue-500', 'text-gray-500'];
+            
+            // Create 15 floating items
+            for(let i = 0; i < 15; i++) {
+                let el = document.createElement('i');
+                let iconClass = icons[Math.floor(Math.random() * icons.length)];
+                let colorClass = colors[Math.floor(Math.random() * colors.length)];
+                
+                el.className = `fas ${iconClass} ${colorClass} falling-item text-2xl md:text-4xl`;
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.animationDuration = `${10 + Math.random() * 15}s`;
+                el.style.animationDelay = `${Math.random() * 5}s`;
+                el.style.opacity = (Math.random() * 0.15) + 0.05; // very subtle
+                
+                container.appendChild(el);
+            }
+        }
+        createFallingClothes();
+
+        // 3. Quiz Logic
+        function submitQuiz() {
+            const form = document.getElementById('eco-quiz');
+            const q1 = form.elements['q1'].value;
+            const q2 = form.elements['q2'].value;
+            const q3 = form.elements['q3'].value;
+
+            // Simple validation instead of alert
+            if(!q1 || !q2 || !q3) {
+                const resultBox = document.getElementById('quiz-result');
+                resultBox.className = "mt-8 p-6 rounded-2xl text-center border-2 border-gray-500 bg-gray-800 transition-all block";
+                document.getElementById('result-title').innerText = "Chưa hoàn thành!";
+                document.getElementById('result-title').className = "text-2xl font-bold mb-3 text-white";
+                document.getElementById('result-desc').innerText = "Vui lòng chọn đầy đủ đáp án cho cả 3 câu hỏi nhé.";
+                return;
+            }
+
+            const totalScore = parseInt(q1) + parseInt(q2) + parseInt(q3);
+            const resultBox = document.getElementById('quiz-result');
+            const resultTitle = document.getElementById('result-title');
+            const resultDesc = document.getElementById('result-desc');
+
+            resultBox.classList.remove('hidden');
+
+            if (totalScore <= 2) {
+                // Báo động đỏ
+                resultBox.className = "mt-8 p-6 rounded-2xl text-center border-2 border-red-500 bg-red-900/30 transition-all block";
+                resultTitle.className = "text-2xl font-bold mb-3 text-red-400";
+                resultTitle.innerHTML = '<i class="fas fa-exclamation-triangle mr-2"></i> Báo Động Đỏ!';
+                resultDesc.innerText = "Bạn đang bị cuốn sâu vào vòng xoáy thời trang nhanh. Tủ đồ của bạn có thể đang góp phần tạo ra lượng lớn rác thải. Hãy thử sống chậm lại, mua sắm có chủ đích hơn nhé!";
+            } else if (totalScore <= 4) {
+                // Đang thức tỉnh
+                resultBox.className = "mt-8 p-6 rounded-2xl text-center border-2 border-yellow-500 bg-yellow-900/30 transition-all block";
+                resultTitle.className = "text-2xl font-bold mb-3 text-yellow-400";
+                resultTitle.innerHTML = '<i class="fas fa-seedling mr-2"></i> Đang Thức Tỉnh';
+                resultDesc.innerText = "Bạn đã có nhận thức về rác thải thời trang, nhưng đôi khi vẫn chưa cưỡng lại được cám dỗ mua sắm. Cố gắng phát huy việc tái sử dụng nhiều hơn nữa nhé!";
+            } else {
+                // Chiến binh xanh
+                resultBox.className = "mt-8 p-6 rounded-2xl text-center border-2 border-emerald-500 bg-emerald-900/30 transition-all block";
+                resultTitle.className = "text-2xl font-bold mb-3 text-emerald-400";
+                resultTitle.innerHTML = '<i class="fas fa-medal mr-2"></i> Chiến Binh Xanh!';
+                resultDesc.innerText = "Tuyệt vời! Bạn là một người tiêu dùng rất có trách nhiệm. Hãy tiếp tục duy trì thói quen này và lan tỏa tinh thần 'Thời trang bền vững' đến những người xung quanh nhé!";
+            }
+        }
+    </script>
+</body>
+</html>
